@@ -69,7 +69,7 @@ The finished site is saved in the `site` directory.
 
 ## Framework expectations
 
-- After you run the `php hyde build` command to compile your static site, it will save your HTML files in the `site` directory.
+- After you run the `php hyde build` command to compile your static site, it will save your HTML files in the `docs/` directory.
 - Hyde Documentation pages are files stored in the `_docs` directory
 - The filename is used as the filename for the compiled HTML
 - Filenames should use `kebab-case-name` format, followed by the appropriate extension
