@@ -8,7 +8,7 @@ This portfolio is built with HydePHP v2. See the documentation and learn more at
 
 ## Requirements
 
-- PHP 8.2 or later (8.4 recommended, as 8.5 shows deprecation notices from a dependency)
+- PHP 8.4 +
 - Composer
 - Node.js 20.19+ or 22.12+ (needed by Vite 7)
 
