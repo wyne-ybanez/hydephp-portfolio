@@ -2,29 +2,43 @@
 
 I've wanted to rewrite my Next.js portfolio into PHP for a long while.
 
-This portfolio is built through HydePHP. See the documentation and learn more at https://hydephp.com/docs
+This portfolio is built with HydePHP v2. See the documentation and learn more at https://hydephp.com/docs/2.x
+
+&nbsp;
+
+## Requirements
+
+- PHP 8.2 or later (8.4 recommended, as 8.5 shows deprecation notices from a dependency)
+- Composer
+- Node.js 20.19+ or 22.12+ (needed by Vite 7)
 
 &nbsp;
 
 ## Getting Started - Run locally
 
-> See [Installation Guide](https://hydephp.com/docs/1.x/installation) and [Getting Started](https://hydephp.com/docs/1.x/getting-started) for the full details.
+> See [Installation Guide](https://hydephp.com/docs/2.x/installation) and [Getting Started](https://hydephp.com/docs/2.x/getting-started) for the full details.
 
-1. `npm install && composer install`
+1. `composer install && npm install`
 
 2. `cp .env.example .env` - obviously write into your .env as suits you
 
-3. `php hyde build`
+3. `npm run build` - compiles the CSS and JavaScript
 
 4. `php hyde serve`
 
 Go to `localhost:8080`
 
+To see style changes update live while you work, use `php hyde serve --vite` instead.
+
 &nbsp;
 
 ## Production
 
-Shortcut - Run for production build: `php hyde build --run-prod`
+1. Set `SITE_URL` in your `.env` to the live address, for example `https://username.github.io/hydephp-portfolio`
+
+2. Build the assets and the site in one go: `php hyde build --vite`
+
+The finished site is saved in the `_site` directory.
 
 &nbsp;
 
@@ -32,22 +46,30 @@ Shortcut - Run for production build: `php hyde build --run-prod`
 
 ### Built-in Frontend
 
-- Hyde comes with a TailwindCSS starter kit, so you can start making content right away.
+- Hyde comes with a TailwindCSS v4 starter kit, so you can start making content right away.
 - The starter kit is fully responsive, has a dark mode theme, and is customizable.
 - The frontend is accessible to screen-readers and rich with semantic HTML and microdata.
 - Hyde also fills in and creates content like navigation menus and sidebars automatically.
 
 ### Asset Managing
 
-- The Hyde starter comes with [HydeFront](https://github.com/hydephp/hydefront) to serve the base stylesheet and JavaScript through the jsDelivr CDN.
-- Hyde ships with precompiled and minified TailwindCSS styles in the app.css file, you can also load them through the CDN.
-- This means that all the styles you need are already installed. However, if you want to customize the included Tailwind config, or if you add new Tailwind classes through Blade files, you can simply run the `npm run dev` command to recompile the styles using the pre-configured Laravel Mix package.
+- Assets are compiled with [Vite](https://vite.dev), which replaces Laravel Mix from Hyde v1.
+- The source files are `resources/assets/app.css` and `resources/assets/app.js`. The compiled files are saved in `_media`.
+- Hyde ships with precompiled and minified TailwindCSS styles in `_media/app.css`, including base styles from [HydeFront](https://github.com/hydephp/hydefront).
+- If you change the Tailwind config, or add new Tailwind classes in Blade files, run `npm run build` to recompile the styles.
+
+| Command                 | Description                                         |
+| ----------------------- | --------------------------------------------------- |
+| `npm run build`         | Compile the assets                                  |
+| `npm run dev`           | Start the Vite dev server                           |
+| `php hyde serve --vite` | Run the local site and the Vite dev server together |
+| `php hyde build --vite` | Compile the assets, then build the site             |
 
 &nbsp;
 
 ## Framework expectations
 
-- After you run the `php hyde build` command to compile your static site, it will save your HTML files in the `_site` directory and output them through `_site`.
+- After you run the `php hyde build` command to compile your static site, it will save your HTML files in the `_site` directory.
 - Hyde Documentation pages are files stored in the `_docs` directory
 - The filename is used as the filename for the compiled HTML
 - Filenames should use `kebab-case-name` format, followed by the appropriate extension
@@ -83,7 +105,10 @@ php hyde make:page --blade
 
 Once installed, you can access the HydeCLI from the project root using the hyde command.
 
-`php hyde info`
+```bash
+php hyde list   # Show all available commands
+php hyde debug  # Show version and project details
+```
 
 Creating static websites with HydePHP is incredibly easy. First you need some content. You can just drop Markdown files in any of the source directories, or let Hyde scaffold the files for you using one of the many commands.
 
@@ -109,4 +134,18 @@ php hyde publish:views components
 php hyde publish:views layouts
 ```
 
-These should then be revealed in `resources/views/vendor/hyde/`
+In v2, these let you pick which files to publish. They should then be revealed in `resources/views/vendor/hyde/`
+
+&nbsp;
+
+## Troubleshooting
+
+If something looks off after an update, clear the caches and rebuild:
+
+```bash
+composer dump-autoload
+php hyde cache:clear
+rm app/storage/framework/views/*.php
+npm run build
+php hyde build
+```
