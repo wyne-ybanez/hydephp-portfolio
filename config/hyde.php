@@ -143,7 +143,7 @@ return [
     |
     */
 
-    'output_directory' => '_site',
+    'output_directory' => 'site',
 
     /*
     |--------------------------------------------------------------------------
@@ -321,7 +321,7 @@ return [
     |
     | All these settings uses Route Keys to identify the page you want to configure.
     | A route key is simply the URL path to the page, without the file extension.
-    | So `_site/posts/hello-world.html` has the route key 'posts/hello-world'.
+    | So `site/posts/hello-world.html` has the route key 'posts/hello-world'.
     |
     */
 
@@ -472,12 +472,12 @@ return [
     // The list of directories that are considered to be safe to empty upon site build.
     // If the site output directory is set to a directory that is not in this list,
     // the build command will prompt for confirmation before emptying it.
-    'safe_output_directories' => ['_site', 'docs', 'build'],
+    'safe_output_directories' => ['site', 'docs', 'build'],
 
     // Should a JSON build manifest with metadata about the build be generated?
     'generate_build_manifest' => true,
 
-    // Where should the build manifest be saved? (Relative to project root, for example _site/build-manifest.json)
+    // Where should the build manifest be saved? (Relative to project root, for example site/build-manifest.json)
     'build_manifest_path' => 'app/storage/framework/cache/build-manifest.json',
 
     // Should the theme toggle buttons be displayed in the layouts?

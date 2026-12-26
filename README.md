@@ -38,7 +38,7 @@ To see style changes update live while you work, use `php hyde serve --vite` ins
 
 2. Build the assets and the site in one go: `php hyde build --vite`
 
-The finished site is saved in the `_site` directory.
+The finished site is saved in the `site` directory.
 
 &nbsp;
 
@@ -69,7 +69,7 @@ The finished site is saved in the `_site` directory.
 
 ## Framework expectations
 
-- After you run the `php hyde build` command to compile your static site, it will save your HTML files in the `_site` directory.
+- After you run the `php hyde build` command to compile your static site, it will save your HTML files in the `site` directory.
 - Hyde Documentation pages are files stored in the `_docs` directory
 - The filename is used as the filename for the compiled HTML
 - Filenames should use `kebab-case-name` format, followed by the appropriate extension
