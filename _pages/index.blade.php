@@ -11,10 +11,10 @@
 
     @include('components.nav')
 
-    <div id="homepage" class="mx-auto max-w-[75rem] md:mx-16 lg:mx-auto">
+    <div id="homepage" class="mx-auto max-w-300 md:mx-16 lg:mx-auto">
         <div class="mx-auto md:mx-28">
             <div
-                class="animate fade-in mt-[2.5rem] md:mt-24 flex items-start justify-center md:justify-start mx-auto xl:mx-[10rem]">
+                class="animate fade-in mt-10 md:mt-24 flex items-start justify-center md:justify-start mx-auto xl:mx-40">
                 <h1
                     class="text-[2rem] md:text-[1.7rem] uppercase tracking-[0.2em] font-bold md:font-semibold text-zinc-500 dark:text-gray-300 my-2 md:pb-8 whitespace-nowrap transition duration-500">
                     Wyne Ybañez
@@ -22,7 +22,7 @@
             </div>
 
             {{-- Hero --}}
-            <div class="block overflow-hidden mx-auto xl:mx-[10rem]">
+            <div class="block overflow-hidden mx-auto xl:mx-40">
                 <div class="flex flex-col w-full justify-center md:justify-start items-center md:items-start">
                     <h2
                         class="animate fade-in delay-300 flex flex-row md:justify-start text-5xl md:text-7xl lg:text-8xl font-light text-zinc-700 dark:text-gray-200 my-5 lg:my-8">
@@ -54,7 +54,7 @@
         </div>
 
         {{-- Favourite Projects --}}
-        <div class="-mt-40 md:mt-[5.5rem]">
+        <div class="-mt-40 md:mt-22">
             <div
                 class="flex flex-col md:flex-row justify-between items-center pt-44 md:pt-20 lg:mx-10 md:mb-20 lg:my-0">
                 <h1 class="text-5xl md:text-9xl max-w-lg font-light text-zinc-900 mt-20 mb-14 md:mb-10 md:my-0 md:text-zinc-200 dark:text-gray-400 text-center"
@@ -96,7 +96,7 @@
                     <p>View GitHub</p>
                 </a>
             </div>
-            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:-mt-[3.8rem] gap-y-10 mx-8 md:mx-0">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 lg:mt-[-3.8rem] gap-y-10 mx-8 md:mx-0">
                 @php
                     /* this is using the github api, comment out for the mean time for a more static approach
                      * calling the api and applying its data is causing performance issues

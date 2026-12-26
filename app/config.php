@@ -74,6 +74,7 @@ return [
         Hyde\Framework\HydeServiceProvider::class,
         Hyde\Foundation\Providers\ViewServiceProvider::class,
         Hyde\Console\ConsoleServiceProvider::class,
+        Hyde\Foundation\Providers\NavigationServiceProvider::class,
     ],
 
     /*
@@ -102,9 +103,11 @@ return [
         'MarkdownPage' => \Hyde\Pages\MarkdownPage::class,
         'MarkdownPost' => \Hyde\Pages\MarkdownPost::class,
         'DocumentationPage' => \Hyde\Pages\DocumentationPage::class,
-        'DataCollections' => \Hyde\Support\DataCollections::class,
+        'DataCollections' => \Hyde\Support\DataCollection::class,
         'Includes' => \Hyde\Support\Includes::class,
         'Feature' => \Hyde\Enums\Feature::class,
+        'Vite' => \Hyde\Facades\Vite::class,
+        'MediaFile' => \Hyde\Support\Filesystem\MediaFile::class,
     ],
 
 ];

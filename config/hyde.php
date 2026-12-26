@@ -285,10 +285,12 @@ return [
     */
 
     'authors' => [
-        Author::create(
-            'wyne_ybanez', // Required username
-            'Mr. Ybañez', // Optional display name
-            'https://hydephp.com' // Optional website URL
+        'username' => Author::create(
+            name: 'wyne_ybanez',
+            website: 'https://example.com',
+            bio: 'Author bio',
+            avatar: '/avatar.webp',
+            socials: ['twitter' => '@username']
         ),
     ],
 
@@ -350,12 +352,12 @@ return [
         // To get started quickly, you can uncomment the defaults here.
         // See the documentation link above for more information.
         'custom' => [
-            // NavItem::forLink('https://github.com/hydephp/hyde', 'GitHub', 200),
+            // Navigation::item('https://github.com/hydephp/hyde', 'GitHub', 200),
         ],
 
         // How should pages in subdirectories be displayed in the menu?
         // You can choose between 'dropdown', 'flat', and 'hidden'.
-        'subdirectories' => 'hidden',
+        'subdirectory_display' => 'hidden',
     ],
 
     /*
@@ -374,7 +376,7 @@ return [
     |
     */
 
-    'enable_cache_busting' => true,
+    'cache_busting' => true,
 
     /*
     |--------------------------------------------------------------------------
@@ -477,11 +479,6 @@ return [
 
     // Where should the build manifest be saved? (Relative to project root, for example _site/build-manifest.json)
     'build_manifest_path' => 'app/storage/framework/cache/build-manifest.json',
-
-    // Here you can specify HydeFront version and URL for when loading app.css from the CDN.
-    // Only change these if you know what you're doing as some versions may be incompatible with your Hyde version.
-    'hydefront_version' => \Hyde\Framework\Services\AssetService::HYDEFRONT_VERSION,
-    'hydefront_cdn_url' => \Hyde\Framework\Services\AssetService::HYDEFRONT_CDN_URL,
 
     // Should the theme toggle buttons be displayed in the layouts?
     'theme_toggle_buttons' => true,

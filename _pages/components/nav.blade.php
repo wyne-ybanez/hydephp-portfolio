@@ -2,8 +2,8 @@
     class="flex flex-wrap items-center justify-between py-4 md:px-4 lg:px-10 bg-white dark:bg-black sticky top-0 z-40">
 
     {{-- desktop --}}
-    <div class="flex flex-grow items-center flex-shrink-0 text-black dark:text-white">
-        <a href="{{ Hyde::url('/') }}" class="font-bold flex flex-col text-xl flex-wrap px-6" aria-label="Home page">
+    <div class="flex grow items-center shrink-0 text-black dark:text-white">
+        <a href="{{ Hyde::route('index') }}" class="font-bold flex flex-col text-xl flex-wrap px-6" aria-label="Home page">
             W.Y.
         </a>
         <div class="ml-auto">
@@ -49,15 +49,15 @@
     </div>
 
     <div id="main-navigation-links"
-        class="w-full x-uncloak-md md:flex flex-grow md:flex-grow-0 md:items-center md:w-auto pl-6 md:pl-6 md:px-10 border-t mt-3 pt-3 md:border-none md:mt-0 md:py-0 border-gray-200 dark:border-0 overflow-x-hidden"
+        class="w-full x-uncloak-md md:flex grow md:grow-0 md:items-center md:w-auto pl-6 md:pl-6 md:px-10 border-t mt-3 pt-3 md:border-none md:mt-0 md:py-0 border-gray-200 dark:border-0 overflow-x-hidden"
         :class="navigationOpen ? '' : 'hidden'" x-cloak>
-        <ul aria-label="Navigation links" class="md:flex-grow md:flex gap-2 justify-end">
+        <ul aria-label="Navigation links" class="md:grow md:flex gap-2 justify-end">
             @php
                 $currentPath = parse_url($_SERVER['REQUEST_URI'] ?? '', PHP_URL_PATH);
-                $basePath = parse_url(Hyde::url('/'), PHP_URL_PATH);
+                $basePath = parse_url(Hyde::route('index'), PHP_URL_PATH);
             @endphp
             <li class="md:mx-2">
-                <a href="{{ Hyde::url('/') }}" aria-current="page"
+                <a href="{{ Hyde::route('index') }}" aria-current="page"
                     @if ($currentPath === rtrim($basePath, '/') . '/') class="block my-2 md:my-0 md:inline-block py-1 text-black hover:text-gray-900 dark:text-gray-100 md:border-none md:underline -ml-6 pl-5 md:ml-0 md:pl-0 bg-gray-100 dark:bg-gray-800 md:bg-transparent dark:md:bg-transparent border-l-4 border-green-500"
                     @else
                     class="block my-2 md:my-0 md:inline-block py-1 text-black hover:underline dark:text-gray-100" @endif>Home</a>
